@@ -1,4 +1,4 @@
-FROM alpine
+FROM alpine:3.24
 
 ARG COMMIT_ID
 ARG BUILD_VERSION
@@ -14,7 +14,8 @@ LABEL maintainer="support@oneidentity.com" \
       org.label-schema.version=$BUILD_VERSION \
       org.label-schema.docker.cmd="docker run -it oneidentity/safeguard-bash"
 
-RUN apk -U --no-cache add \
+RUN apk -U --no-cache upgrade \
+    && apk -U --no-cache add \
         shadow \
         vim \
         curl \
