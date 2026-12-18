@@ -436,6 +436,9 @@ Bash, sed, grep, or curl can cause incompatibility.  The easiest way to ensure t
 you always have a properly functioning safeguard-bash environment is to run the
 scripts from a Docker container.
 
+The image uses Alpine 3.24 and upgrades its installed packages at build time.
+The standalone ZIP uses the tools installed on the host instead.
+
 The `run.sh` script will automatically build a local image for safeguard-bash based
 on the sources you have checked out.  This is convenient for when you are making
 changes to safeguard-bash scripts and want to test them out in a container.

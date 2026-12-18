@@ -22,6 +22,14 @@ steps:
       docker tag oneidentity/safeguard-bash:$(VersionString)-alpine oneidentity/safeguard-bash:latest
   displayName: 'Building Zip and Docker image'
 
+- bash: |
+    docker run --rm --network none oneidentity/safeguard-bash:$(VersionString)-alpine -ec '
+      test "$(id -un)" = safeguard
+      test -w "$HOME"
+      /scripts/connect-safeguard.sh -h >/dev/null
+    '
+  displayName: 'Smoke-test the Docker image as the safeguard user'
+
 - task: CopyFiles@2
   inputs:
     sourceFolder: '$(System.DefaultWorkingDirectory)'
